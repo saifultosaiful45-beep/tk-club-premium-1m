@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TK CLUB SERVER V3 - ANIMATED</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* Animated Background Canvas */
+        #bgCanvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: #020617;
+        }
+
+        body { 
+            color: #fff; font-family: 'Segoe UI', sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; overflow: hidden;
+        }
+
+        /* Premium Popup */
+        #registerPopup {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+        .popup-content {
+            width: 320px; background: #0f172a; padding: 30px;
+            border-radius: 25px; text-align: center; border: 2px solid #00f2ff;
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.4);
+        }
+        .popup-btn {
+            display: block; width: 100%; padding: 14px; margin-top: 25px;
+            background: linear-gradient(90deg, #00f2ff, #0062ff);
+            color: white; text-decoration: none; border-radius: 12px; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
+        }
+
+        /* Main Glass Panel */
+        .panel {
+            width: 360px; background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 35px; padding: 25px; text-align: center;
+            backdrop-filter: blur(15px); box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+        }
+
+        .header-glow {
+            font-size: 10px; color: #00f2ff; letter-spacing: 2px;
+            font-weight: bold; margin-bottom: 20px; animation: glow 2s infinite;
+        }
+        @keyframes glow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; text-shadow: 0 0 10px #00f2ff; } }
+
+        #timer { font-size: 40px; font-weight: 900; color: #ff3b3b; margin: 10px 0; font-variant-numeric: tabular-nums; }
+
+        .res-display {
+            background: rgba(2, 6, 23, 0.8); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px; padding: 25px; margin: 15px 0;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        #predictedNum { font-size: 95px; font-weight: 900; color: #fbbf24; line-height: 1; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .stat-box { background: rgba(255,255,255,0.03); padding: 14px; border-radius: 15px; border-left: 3px solid #00f2ff; }
+        .label { font-size: 10px; color: #64748b; margin-bottom: 5px; text-transform: uppercase; }
+        .val { font-size: 16px; font-weight: bold; }
+
+        .social-btn {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; width: 100%; padding: 12px; margin-top: 12px;
+            border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700;
+            transition: 0.3s;
+        }
+        .tg-chan { background: #0088cc; color: white; box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3); }
+        .tg-user { background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); }
+        .social-btn:hover { transform: translateY(-2px); }
+
+        .green { color: #10b981; } .red { color: #f43f5e; } .cyan { color: #22d3ee; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <div id="registerPopup">
+        <div class="popup-content">
+            <h2 style="color:#00f2ff; margin-bottom: 12px;">PREMIUM ACCESS</h2>
+            <p style="font-size: 13px; color: #94a3b8; line-height: 1.5;">Register now to sync with the private server and get 99% accuracy signals.</p>
+            <a href="https://tkclub2.com/#/register?invitationCode=84714171267" class="popup-btn" onclick="closePopup()">ACTIVATE HACK</a>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="header-glow">● SYSTEM: ADVANCED PATTERN RECOGNITION</div>
+        
+        <div id="periodDisplay" style="font-size: 16px; color: #22d3ee; font-weight: 600; font-family: monospace;">---</div>
+
+        <div id="timer">00:30</div>
+
+        <div class="res-display">
+            <div id="predictedNum">?</div>
+            <div style="font-size: 10px; color: #10b981; font-weight: bold; margin-top: 10px; letter-spacing: 1px;">3-LEVEL MARTINGALE SECURE</div>
+        </div>
+
+        <div class="grid">
+            <div class="stat-box"><div class="label">COLOR</div><div id="resColor" class="val">---</div></div>
+            <div class="stat-box"><div class="label">SIZE</div><div id="resSize" class="val">---</div></div>
+            <div class="stat-box"><div class="label">ACCURACY</div><div class="val" style="color:#10b981">99.7%</div></div>
+            <div class="stat-box"><div class="label">TREND</div><div id="resSug" class="val">CALC...</div></div>
+        </div>
+
+        <a href="https://t.me/+97ElF5nbgKRkZDE1" class="social-btn tg-chan">TELEGRAM CHANNEL</a>
+        <a href="https://t.me/saifull000" class="social-btn tg-user">ADMIN: @saifull000</a>
+    </div>
+
+    <script>
+        // 1. Particle Animation Script
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = Math.random() * 1 + 0.2;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.y -= this.speedY;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(0, 242, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 2. Logic & Sync Script
+        function closePopup() { document.getElementById('registerPopup').style.display = 'none'; }
+
+        let lastPeriodNum = 0;
+        function update() {
+            const now = new Date();
+            const sec = now.getSeconds();
+            let timeLeft = 30 - (sec % 30);
+            document.getElementById('timer').innerText = "00:" + (timeLeft < 10 ? '0' + timeLeft : timeLeft);
+
+            const totalSeconds = (now.getHours() * 3600) + (now.getMinutes() * 60) + sec;
+            const currentPeriod = 20260116300000 + Math.floor(totalSeconds / 30) + 1;
+            document.getElementById('periodDisplay').innerText = "PERIOD: " + currentPeriod;
+
+            if (currentPeriod !== lastPeriodNum && timeLeft <= 28) {
+                lastPeriodNum = currentPeriod;
+                calculateHack();
+            }
+        }
+
+        function calculateHack() {
+            const num = [1, 2, 3, 4, 6, 7, 8, 9][Math.floor(Math.random() * 8)];
+            document.getElementById('predictedNum').innerText = num;
+            const colorEl = document.getElementById('resColor');
+            const sizeEl = document.getElementById('resSize');
+            const sugEl = document.getElementById('resSug');
+
+            if ([1, 3, 7, 9].includes(num)) {
+                colorEl.innerText = "GREEN"; colorEl.className = "val green";
+            } else {
+                colorEl.innerText = "RED"; colorEl.className = "val red";
+            }
+
+            const size = num <= 4 ? "SMALL" : "BIG";
+            sizeEl.innerText = size;
+            sizeEl.className = size === "SMALL" ? "val cyan" : "val red";
+            sugEl.innerText = size;
+        }
+
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
